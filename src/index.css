@@ -2,6 +2,110 @@
 @tailwind components;
 @tailwind utilities;
 
-/* .active{
-    background-color: red;
-} */
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Smooth transitions for theme switching */
+html, body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom modern scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =========================================================
+   DARK MODE VISUAL HIERARCHY & CARD VISIBILITY ENHANCEMENTS
+   ========================================================= */
+
+/* Make all cards distinct and visibly elevated in dark mode */
+[data-theme="dark"] .card {
+  background-color: #131c2e !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .card:hover {
+  border-color: rgba(251, 146, 60, 0.5) !important;
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(251, 146, 60, 0.18), 0 0 0 1px rgba(251, 146, 60, 0.3) !important;
+}
+
+/* Ensure containers, panels, and cards with border-base-200 are crisp and visible */
+[data-theme="dark"] .border-base-200,
+[data-theme="dark"] .border-base-200\/80,
+[data-theme="dark"] .border-base-300 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Large panels like auth forms, details cards, dashboard sections */
+[data-theme="dark"] .shadow-xl,
+[data-theme="dark"] .shadow-2xl {
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Distinct card surfaces for bg-base-100 elements */
+[data-theme="dark"] .bg-base-100 {
+  background-color: #131c2e;
+}
+
+/* Sub-containers, chips, and metadata boxes inside cards */
+[data-theme="dark"] .bg-base-200\/70,
+[data-theme="dark"] .bg-base-200\/60 {
+  background-color: #1a253c !important;
+}
+
+/* Table styling for dark mode */
+[data-theme="dark"] .table {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .table thead tr {
+  background-color: #1a253c !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+[data-theme="dark"] .table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="dark"] .table tbody tr:hover {
+  background-color: #1a253c !important;
+}
+
+/* Form inputs in dark mode */
+[data-theme="dark"] .input,
+[data-theme="dark"] .select,
+[data-theme="dark"] .textarea {
+  background-color: #182237 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .input:focus,
+[data-theme="dark"] .select:focus,
+[data-theme="dark"] .textarea:focus {
+  border-color: #fb923c !important;
+  box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.25) !important;
+}

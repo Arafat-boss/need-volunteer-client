@@ -50,9 +50,11 @@ const router = createBrowserRouter([
             // loader: ()=> fetch(`https://volunteer-management-servaer.vercel.app/all-posts`)
         },
         {
-            path:"/details/:id",
-            element:<PrivateRoute><ViewDetails></ViewDetails></PrivateRoute>,
-            loader: ({params})=> fetch(`https://volunteer-management-servaer.vercel.app/single-post/${params.id}`)
+            path: "/details/:id",
+            element: <PrivateRoute><ViewDetails></ViewDetails></PrivateRoute>,
+            loader: ({ params }) => fetch(`${import.meta.env.VITE_API_URL || "https://volunteer-management-servaer.vercel.app"}/single-post/${params.id}`, {
+              credentials: "include",
+            })
         },
         {
             path:"/update/:id",

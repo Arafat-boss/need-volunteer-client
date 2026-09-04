@@ -1,144 +1,173 @@
-import React, { useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useContext, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../Provider/AuthProvider";
 import toast from "react-hot-toast";
+import { Helmet } from "react-helmet";
+import { FiUser, FiMail, FiLock, FiImage, FiArrowRight } from "react-icons/fi";
+import Img2 from "../../assets/Img2.jpg";
 
 const Register = () => {
   const navigate = useNavigate();
   const { registerUser, userUpdateProfile } = useContext(AuthContext);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handelRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
-    const from = e.target;
-    const email = from.email.value;
-    const password = from.password.value;
-    const name = from.name.value;
-    const photo = from.photo.value;
-    const user = { email, password, name, photo };
-    console.log(user);
+    setIsSubmitting(true);
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+    const name = form.name.value;
+    const photo = form.photo.value;
 
     const passwordRegex = /^(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{6,}$/;
     if (!passwordRegex.test(password)) {
-      toast.error("Password must be at least 6 characters, include one uppercase letter and one number.")
-      return;
-    }
-    if (password.length < 6) {
-      toast.error("Password should be 6 characters or longer");
+      toast.error(
+        "Password must be at least 6 characters, include one uppercase letter and one number."
+      );
+      setIsSubmitting(false);
       return;
     }
 
-    //firebase Auth
-    registerUser(email, password)
-      .then((res) => {
-        console.log(res.user);
-        e.target.reset();
-        navigate("/");
-        //update
-        userUpdateProfile({ displayName: name, photoURL: photo })
-          .then((res) => {
-            navigate("/");
-          })
-          .catch((err) => {
-            console.log(err);
-          });
-      })
-      .catch((error) => {
-        console.log(error.message);
-      });
-
+    try {
+      await registerUser(email, password);
+      await userUpdateProfile({ displayName: name, photoURL: photo });
+      toast.success("Account created successfully! Welcome to VolunteerVerse.");
+      navigate("/");
+    } catch (error) {
+      console.error(error.message);
+      toast.error(error.message || "Registration failed. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
   return (
-    <div>
-      {/* <Helmet>
-        <title>Register</title>
-    </Helmet> */}
-      <form onSubmit={handelRegister} className="border-none rounded-lg max-w-xl mx-auto border-2 p-20 mt-10 bg-gradient-to-r from-orange-200 to-purple-300 shadow-xl">
-      <h1 className="text-5xl font-bold text-center text-black mb-5">
-        Register now!
-      </h1>
-      {/* <Lottie
-          animationData={registerAnimation}
-          loop={true}
-          className="w-52 h-32 mx-auto"
-        /> */}
-        <div className="relative z-0 w-full mb-5 group">
-          <input
-            type="email"
-            name="email"
-            id="floating_email"
-            className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-black appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-            placeholder=" "
-            required
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-base-200/50">
+      <Helmet>
+        <title>Register | VolunteerVerse</title>
+      </Helmet>
+
+      <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-2 bg-base-100 rounded-3xl overflow-hidden shadow-2xl border border-base-200">
+        {/* Left Feature Panel */}
+        <div className="hidden lg:relative lg:flex flex-col justify-end p-12 text-white overflow-hidden">
+          <img
+            src={Img2}
+            alt="Volunteers Empowering Youth"
+            className="absolute inset-0 w-full h-full object-cover"
           />
-          <label
-            for="floating_email"
-            className="text-black peer-focus:font-medium absolute text-sm  dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-          >
-            Email address
-          </label>
-        </div>
-        <div className="relative z-0 w-full mb-5 group">
-          <input
-            type="password"
-            name="password"
-            id="floating_password"
-            className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-black appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-            placeholder=" "
-            required
-          />
-          <label
-            for="floating_password"
-            className="peer-focus:font-medium absolute text-sm text-black dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-          >
-            Password
-          </label>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+          <div className="relative z-10 space-y-3">
+            <span className="text-xs uppercase font-bold tracking-widest text-primary">
+              Join The Cause
+            </span>
+            <h3 className="text-2xl font-display font-bold leading-snug">
+              Every Great Movement Begins With One Willing Hand.
+            </h3>
+            <p className="text-xs text-gray-300">
+              Create your profile to post volunteer requirements or participate in impactful campaigns near you.
+            </p>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 md:gap-6">
-          <div className="relative z-0 w-full mb-5 group">
-            <input
-              type="text"
-              name="name"
-              id="floating_first_name"
-              className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-black appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-              placeholder=" "
-              required
-            />
-            <label
-              for="floating_first_name"
-              className="peer-focus:font-medium absolute text-sm text-black dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-            >
-              First name
-            </label>
+        {/* Right Form Section */}
+        <div className="p-8 sm:p-12 flex flex-col justify-between">
+          <div>
+            <span className="text-xs uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
+              Get Started
+            </span>
+            <h2 className="text-3xl font-display font-extrabold text-base-content mt-3">
+              Create Your Account
+            </h2>
+            <p className="mt-2 text-sm text-base-content/70">
+              Become part of a network creating real, positive community change.
+            </p>
+
+            <form onSubmit={handleRegister} className="mt-6 space-y-4">
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                  <FiUser className="text-primary w-3.5 h-3.5" />
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="John Doe"
+                  required
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                  <FiImage className="text-primary w-3.5 h-3.5" />
+                  Photo URL *
+                </label>
+                <input
+                  type="url"
+                  name="photo"
+                  placeholder="https://images.unsplash.com/..."
+                  required
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                  <FiMail className="text-primary w-3.5 h-3.5" />
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="name@example.com"
+                  required
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                  <FiLock className="text-primary w-3.5 h-3.5" />
+                  Password *
+                </label>
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="•••••••• (Min 6 chars, 1 uppercase, 1 number)"
+                  required
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn btn-primary w-full rounded-xl mt-4 text-sm font-semibold flex items-center justify-center gap-2 shadow-md shadow-primary/20"
+              >
+                {isSubmitting ? (
+                  <span className="loading loading-spinner loading-sm" />
+                ) : (
+                  <>
+                    <span>Register Account</span>
+                    <FiArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </form>
           </div>
-          <div className="relative z-0 w-full mb-5 group">
-            <input
-              type="text"
-              name="photo"
-              id="floating_last_name"
-              className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-black appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-              placeholder=" "
-              required
-            />
-            <label
-              for="floating_last_name"
-              className="peer-focus:font-medium absolute text-sm text-black dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-            >
-              Photo URL
-            </label>
-          </div>
+
+          <p className="mt-6 text-center text-xs text-base-content/70">
+            Already have an account?{" "}
+            <Link to="/login" className="text-primary font-semibold hover:underline">
+              Sign In
+            </Link>
+          </p>
         </div>
-        <button
-          type="submit"
-          className="text-white bg-gradient-to-r from-amber-500 to-orange-400 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-        >
-          Register
-        </button>
-      </form>
+      </div>
     </div>
   );
 };
 
 export default Register;
-
-

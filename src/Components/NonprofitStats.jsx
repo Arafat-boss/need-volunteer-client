@@ -1,68 +1,91 @@
 import React from "react";
-import { FaQuoteLeft, FaQuoteRight } from "react-icons/fa";
+import { FaQuoteLeft } from "react-icons/fa";
 import img from "../assets/Img.jpg";
 import img2 from "../assets/Img2.jpg";
 
 const NonprofitStats = () => {
   return (
-    <div className="bg-gray-100 py-10 px-5 mt-5">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-10 mb-5">
-        {/* Text Section */}
-        <div className="space-y-5">
-          <h1 className="text-6xl font-bold text-orange-500">151.1K</h1>
-          <p className="text-2xl font-medium">
-            nonprofits rely on VolunteerMatch
-          </p>
-          <div className="border-l-4 border-orange-500 pl-4">
-            <FaQuoteLeft className="text-orange-500" size={24} />
-            <p className="text-lg italic">
-              "It's a portal for volunteers to connect with the nonprofits, and
-              in a way, it's its own search engine specifically for volunteer
-              opportunities."
-            </p>
-            <FaQuoteRight className="text-orange-500" size={24} />
-            <p className="mt-2 text-sm font-medium text-gray-500">
-              DANIEL MARLAY, MAKE-A-WISH GREATER BAY AREA
-            </p>
+    <section className="py-20 bg-base-200/40 border-b border-base-200 transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        {/* Stat Item 1 */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16">
+          <div className="space-y-6">
+            <span className="text-xs uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
+              Nonprofit Trust
+            </span>
+            <div className="space-y-2">
+              <h2 className="text-5xl sm:text-6xl font-display font-extrabold text-primary">
+                150K+
+              </h2>
+              <p className="text-2xl font-bold text-base-content">
+                Nonprofits & Grassroots Initiatives Supported
+              </p>
+            </div>
+
+            <div className="relative p-6 rounded-2xl bg-base-100 border border-base-200 shadow-md dark:shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+              <FaQuoteLeft className="text-primary/30 w-8 h-8 mb-2" />
+              <p className="text-base text-base-content/80 italic leading-relaxed">
+                "VolunteerVerse transformed how we discover passionate advocates. It serves as our direct bridge to connect with people who truly care about our mission."
+              </p>
+              <div className="mt-4 pt-3 border-t border-base-200 flex items-center justify-between">
+                <div>
+                  <p className="font-semibold text-sm text-base-content">Sarah Jenkins</p>
+                  <p className="text-xs text-base-content/60">Community Outreach Director</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-3xl overflow-hidden shadow-xl border border-base-200 bg-base-200 aspect-[4/3]">
+            <img
+              src={img}
+              alt="Community volunteer event"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
 
-        {/* Image Section */}
-        <div>
-          <img src={img} alt="Child smiling" className="rounded-lg shadow-lg" />
-        </div>
-      </div>
-      {/* ---------------------- */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-10">
-        {/* Image Section */}
-        <div>
-          <img
-            src={img2}
-            alt="Child smiling"
-            className="rounded-lg shadow-lg"
-          />
-        </div>
+        {/* Stat Item 2 */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16">
+          <div className="order-2 lg:order-1 rounded-3xl overflow-hidden shadow-xl border border-base-200 bg-base-200 aspect-[4/3]">
+            <img
+              src={img2}
+              alt="Youth education volunteer camp"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
 
-        {/* Text Section */}
-        <div className="space-y-5">
-          <h1 className="text-6xl font-bold text-orange-500">19.2M </h1>
-          <p className="text-2xl font-medium">volunteers connected</p>
-          <div className="border-l-4 border-orange-500 pl-4">
-            <FaQuoteLeft className="text-orange-500" size={24} />
-            <p className="text-lg italic">
-              VolunteerMatch is the most effective way to recruit highly
-              qualified volunteers for your nonprofit. We match you with people
-              who are passionate about and committed to your cause, and who can
-              help when and where you need them."
-            </p>
-            <FaQuoteRight className="text-orange-500" size={24} />
-            <p className="mt-2 text-sm font-medium text-gray-500">
-              DANIEL MARLAY, MAKE-A-WISH GREATER BAY AREA
-            </p>
+          <div className="order-1 lg:order-2 space-y-6">
+            <span className="text-xs uppercase font-bold tracking-widest text-secondary bg-secondary/10 px-3 py-1 rounded-full">
+              Global Participation
+            </span>
+            <div className="space-y-2">
+              <h2 className="text-5xl sm:text-6xl font-display font-extrabold text-secondary">
+                19.2M+
+              </h2>
+              <p className="text-2xl font-bold text-base-content">
+                Volunteer Hours Connected & Logged
+              </p>
+            </div>
+
+            <div className="relative p-6 rounded-2xl bg-base-100 border border-base-200 shadow-md dark:shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+              <FaQuoteLeft className="text-secondary/30 w-8 h-8 mb-2" />
+              <p className="text-base text-base-content/80 italic leading-relaxed">
+                "We matched with individuals whose skills in education and emergency response delivered immediate relief during our flood rehabilitation campaigns."
+              </p>
+              <div className="mt-4 pt-3 border-t border-base-200 flex items-center justify-between">
+                <div>
+                  <p className="font-semibold text-sm text-base-content">Daniel Rahman</p>
+                  <p className="text-xs text-base-content/60">Disaster Relief Coordinator</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

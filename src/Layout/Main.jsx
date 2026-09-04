@@ -5,14 +5,12 @@ import Footer from "../Components/Footer";
 
 const Main = () => {
   return (
-    <div className="">
-      <div className="h-[72px]">
-        <Navbar></Navbar>
-      </div>
-      <div className="min-h-[calc(100vh-306px)]">
-        <Outlet></Outlet>
-      </div>
-      <Footer></Footer>
+    <div className="flex flex-col min-h-screen bg-base-200 text-base-content selection:bg-primary selection:text-primary-content transition-colors duration-200">
+      <Navbar />
+      <main className="flex-grow">
+        <Outlet />
+      </main>
+      <Footer />
     </div>
   );
 };

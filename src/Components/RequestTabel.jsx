@@ -1,83 +1,79 @@
 import { format } from "date-fns";
 import React from "react";
-import { FcDeleteDatabase } from "react-icons/fc";
-import { FiEdit } from "react-icons/fi";
-import { MdOutlineCancel } from "react-icons/md";
+import { FiXCircle } from "react-icons/fi";
 import Swal from "sweetalert2";
 
 const RequestTabel = ({ req, fetchRequest }) => {
-
-
-  const handelCancel = id =>{
-    console.log(id);
+  const handleCancel = (id) => {
     Swal.fire({
-          title: "Are you sure?",
-          text: "You won't be able to revert this!",
-          icon: "warning",
-          showCancelButton: true,
-          confirmButtonColor: "#3085d6",
-          cancelButtonColor: "#d33",
-          confirmButtonText: "Yes, delete it!",
-        }).then((result) => {
-          if (result.isConfirmed) {
-            fetch(`${import.meta.env.VITE_API_URL}/request/${id}`, {
-              method: "DELETE",
-            })
-              .then((res) => res.json())
-              .then((data) => {
-                console.log(data);
-                if (data.deletedCount > 0) {
-                  Swal.fire({
-                    title: "Deleted!",
-                    text: "Your file has been deleted.",
-                    icon: "success",
-                  });
-                  //update the loaded coffee state
-                  // const remainingCards = deleteUser.filter((post) => post._id !== id);
-                  // setDeleteUser(remainingCards);
-                  fetchRequest();
-                }
+      title: "Cancel Application?",
+      text: "Are you sure you want to withdraw your volunteer request?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#ef4444",
+      cancelButtonColor: "#64748b",
+      confirmButtonText: "Yes, cancel request",
+      cancelButtonText: "Keep it",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        fetch(`${import.meta.env.VITE_API_URL}/request/${id}`, {
+          method: "DELETE",
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.deletedCount > 0) {
+              Swal.fire({
+                title: "Withdrawn!",
+                text: "Your volunteer request has been cancelled.",
+                icon: "success",
+                timer: 1500,
+                showConfirmButton: false,
               });
-          }
-        });
-  }
-  
-
+              fetchRequest();
+            }
+          })
+          .catch((err) => {
+            console.error("Cancel failed:", err);
+            Swal.fire("Error", "Could not cancel request.", "error");
+          });
+      }
+    });
+  };
 
   return (
-    <tr>
-      <td className="px-4 py-4 text-sm text-gray-500  whitespace-nowrap">
+    <tr className="hover:bg-base-200/50 transition-colors">
+      <td className="font-semibold text-base-content max-w-[220px] truncate">
         {req.title}
       </td>
 
-      <td className="px-4 py-4 text-sm text-gray-500  whitespace-nowrap">
+      <td className="text-base-content/70 text-xs">
         {req.organizerEmail}
       </td>
 
-      <td className="px-4 py-4 text-sm text-gray-500  whitespace-nowrap">
-        {format(new Date(req.deadline), "P")}
+      <td className="text-base-content/70 text-xs whitespace-nowrap">
+        {req.deadline ? format(new Date(req.deadline), "PP") : "Ongoing"}
       </td>
-      <td className="px-4 py-4 text-sm whitespace-nowrap">
-        <div className="flex items-center gap-x-2">
-          <p>{req.needVolunteer}</p>
-        </div>
+
+      <td>
+        <span className="badge badge-sm badge-outline font-semibold">
+          {req.needVolunteer || 0} spots
+        </span>
       </td>
-      <td className="px-4 py-4 text-sm font-medium text-gray-700 whitespace-nowrap">
-        <div
-          className={`inline-flex items-center px-3 py-1 rounded-full gap-x-2 bg-yellow-100/60 text-yellow-500`}
-        >
-          <span className={``}>{req.category}</span>
-          <h2 className="text-sm font-normal ">{}</h2>
-        </div>
+
+      <td>
+        <span className="badge badge-secondary badge-sm font-medium">
+          {req.category || "General"}
+        </span>
       </td>
-      <td className="px-4 py-4 text-sm whitespace-nowrap">
-        {/* delete button */}
+
+      <td>
         <button
-          onClick={() => handelCancel(req._id)}
-          title="Mark Complete"
-          className=""
+          onClick={() => handleCancel(req._id)}
+          title="Withdraw Request"
+          className="p-2 rounded-lg text-error hover:bg-error/10 transition-colors flex items-center gap-1 text-xs font-semibold"
         >
-          <MdOutlineCancel className="text-red-500" size={30} />
+          <FiXCircle size={18} />
+          <span className="hidden sm:inline">Cancel</span>
         </button>
       </td>
     </tr>

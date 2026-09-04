@@ -1,50 +1,62 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import DatePicker from "react-datepicker";
-import { FaCalendarAlt } from "react-icons/fa";
-import { FaEnvelope, FaUser } from "react-icons/fa6";
-import { useNavigate, useParams } from "react-router-dom";
+import "react-datepicker/dist/react-datepicker.css";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { Helmet } from "react-helmet";
+import { FiEdit2, FiArrowLeft, FiImage, FiType, FiMapPin, FiUsers, FiTag } from "react-icons/fi";
 
 const UpdatePost = () => {
-    const {user} = useContext(AuthContext)
-    const [startDate, setStartDate] = useState(new Date());
-    const navigate = useNavigate()
-
+  const { user } = useContext(AuthContext);
   const { id } = useParams();
-  const [posts, setPosts] = useState([]);
+  const navigate = useNavigate();
+
+  const [startDate, setStartDate] = useState(new Date());
+  const [posts, setPosts] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     fetchPostUpdate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [id]);
 
   const fetchPostUpdate = async () => {
-    const { data } = await axios.get(
-      `${import.meta.env.VITE_API_URL}/single-post/${id}`
-    );
-    setPosts(data);
-    setStartDate(new Date(data.deadline));
-    console.log(data);
+    setIsLoading(true);
+    try {
+      const { data } = await axios.get(
+        `${import.meta.env.VITE_API_URL}/single-post/${id}`
+      );
+      setPosts(data || {});
+      if (data?.deadline) {
+        setStartDate(new Date(data.deadline));
+      }
+    } catch (err) {
+      console.error("Error fetching post to update:", err);
+      toast.error("Could not load post data.");
+    } finally {
+      setIsLoading(false);
+    }
   };
-  console.log(posts);
 
+  const handleUpdate = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
 
-const handelUpdate = async(e) =>{
-    e.preventDefault()
     const from = e.target;
     const url = from.url.value;
     const title = from.title.value;
     const location = from.location.value;
     const category = from.category.value;
     const description = from.description.value;
-    const needVolunteer = from.needVolunteer.value;
+    // CRITICAL FIX: Ensure needVolunteer is parsed as integer so MongoDB $inc works properly
+    const needVolunteer = parseInt(from.needVolunteer.value, 10);
     const deadline = startDate;
 
-    const organizerEmail = from.organizerEmail.value;
-    const organizerName = user.displayName;
+    const organizerEmail = user?.email;
+    const organizerName = user?.displayName;
+
     const updateData = {
       url,
       title,
@@ -58,167 +70,206 @@ const handelUpdate = async(e) =>{
       user: {
         organizerEmail,
         name: user?.displayName,
-        photo:user?.photoURL,
-      }
+        photo: user?.photoURL,
+      },
+    };
+
+    try {
+      await axios.put(`${import.meta.env.VITE_API_URL}/update/${id}`, updateData);
+      toast.success("Volunteer Opportunity updated successfully!");
+      navigate("/manage-profile");
+    } catch (err) {
+      console.error("Error updating post:", err);
+      toast.error("Update failed. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
-    console.log(updateData);
+  };
 
-    try{
-        //make a post request
-        await axios.put(`${import.meta.env.VITE_API_URL}/update/${id}`, updateData)
-       //  from.reset()
-        toast.success('Update Post Successfully Done')
-        navigate('/manage-profile')
-      }
-      catch(err){
-       console.log(err);
-       toast.error('You added something wrong')
-      }
-}
-
-
-
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-base-200/50">
+        <span className="loading loading-spinner loading-lg text-primary" />
+      </div>
+    );
+  }
 
   return (
-    <>
-    <Helmet>
-        <title>Update Posts</title>
+    <div className="py-10 bg-base-200/50 min-h-screen">
+      <Helmet>
+        <title>Update Post | {posts.title || "VolunteerVerse"}</title>
       </Helmet>
-     <div className="max-w-4xl mx-auto p-6 bg-base-200 rounded-lg shadow-lg">
-         <h1 className="text-3xl font-bold text-center mb-6">Update a Post</h1>
-         <form onSubmit={handelUpdate} className="space-y-4">
-           {/* Photo URL */}
-           <div>
-             <label className="block text-lg font-medium">Photo URL</label>
-             <input
-               type="url"
-               name="url"
-               defaultValue={posts.url}
-               placeholder="Enter image URL"
-               className="input input-bordered w-full"
-             />
-           </div>
-   
-           {/* Post Title */}
-           <div>
-             <label className="block text-lg font-medium">Post Title</label>
-             <input
-               type="text"
-               name="title"
-               defaultValue={posts.title}
-               placeholder="Enter post title"
-               className="input input-bordered w-full"
-             />
-           </div>
-   
-           {/* Description */}
-           <div>
-             <label className="block text-lg font-medium">Description</label>
-             <textarea
-               placeholder="Enter description"
-               name="description"
-               defaultValue={posts.description}
-               className="textarea textarea-bordered w-full h-32"
-             ></textarea>
-           </div>
-   
-           {/* Category */}
-           <div>
-             <label className="block text-lg font-medium">Category</label>
-             <select className="select select-bordered w-full"defaultValue={posts.category} name="category">
-               <option value="" disabled>
-                 Select a category
-               </option>
-               <option value="healthcare">Healthcare</option>
-               <option value="education">Education</option>
-               <option value="socialService">Social Service</option>
-               <option value="animalWelfare">Animal Welfare</option>
-             </select>
-           </div>
-   
-           {/* Location */}
-           <div>
-             <label className="block text-lg font-medium">Location</label>
-             <input
-               type="text"
-               name="location"
-               defaultValue={posts.location}
-               placeholder="Enter location"
-               className="input input-bordered w-full"
-             />
-           </div>
-   
-           {/* Number of Volunteers Needed */}
-           <div>
-             <label className="block text-lg font-medium">
-               No. of Volunteers Needed
-             </label>
-             <input
-               type="number"
-               name="needVolunteer"
-               defaultValue={posts.needVolunteer}
-               placeholder="Enter number of volunteers"
-               className="input input-bordered w-full"
-             />
-           </div>
-   
-           {/* Deadline */}
-           <div>
-             <label className="block text-lg font-medium">Deadline</label>
-             <div className="relative">
-               <FaCalendarAlt className="absolute top-3 left-3 text-gray-500" />
-               {/* <input
-                 type="date"
-                 className="input input-bordered w-full pl-10"
-               /> */}
-               {/* Date Picker Input Field */}
-               <DatePicker
-                 className="border p-2 rounded-md"
-                 selected={startDate}
-                 onChange={(date) => setStartDate(date)}
-               />
-             </div>
-           </div>
-   
-           {/* Organizer Name */}
-           <div>
-             <label className="block text-lg font-medium">Organizer Name</label>
-             <div className="relative">
-               <FaUser className="absolute top-3 left-3 text-gray-500" />
-               <input
-                 type="text"
-                 value={user?.displayName}
-                 placeholder="Enter organizer name"
-                 className="input input-bordered w-full pl-10"
-               />
-             </div>
-           </div>
-   
-           {/* Organizer Email */}
-           <div>
-             <label className="block text-lg font-medium">Organizer Email</label>
-             <div className="relative">
-               <FaEnvelope className="absolute top-3 left-3 text-gray-500" />
-               <input
-                 type="email"
-                 value={user?.email}
-                 name="organizerEmail"
-                 placeholder="Enter organizer email"
-                 className="input input-bordered w-full pl-10"
-               />
-             </div>
-           </div>
-   
-           {/* Submit Button */}
-           <div className="text-center ">
-             <button type="submit" className="btn btn-accent w-full md:w-auto">
-               Update Post
-             </button>
-           </div>
-         </form>
-       </div>
-    </>
-  )
+
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+        <Link
+          to="/manage-profile"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-base-content/70 hover:text-primary mb-6 transition-colors"
+        >
+          <FiArrowLeft className="w-4 h-4" />
+          <span>Back to Dashboard</span>
+        </Link>
+
+        <div className="bg-base-100 rounded-3xl p-6 sm:p-10 shadow-xl border border-base-200">
+          <div className="text-center mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-3">
+              <FiEdit2 className="w-6 h-6" />
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-base-content">
+              Update Volunteer Post
+            </h1>
+            <p className="text-sm text-base-content/60 mt-1">
+              Modify details, volunteer quotas, or deadlines for this initiative.
+            </p>
+          </div>
+
+          <form onSubmit={handleUpdate} className="space-y-5">
+            {/* Title & Category */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                  <FiType className="text-primary w-3.5 h-3.5" />
+                  Post Title *
+                </label>
+                <input
+                  type="text"
+                  name="title"
+                  defaultValue={posts.title || ""}
+                  required
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                  <FiTag className="text-primary w-3.5 h-3.5" />
+                  Category *
+                </label>
+                <select
+                  name="category"
+                  defaultValue={posts.category || "Healthcare"}
+                  required
+                  className="select select-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                >
+                  <option value="Healthcare">Healthcare & Medical</option>
+                  <option value="Education">Education & Tutoring</option>
+                  <option value="Environment">Environmental Action</option>
+                  <option value="Animal Welfare">Animal Welfare</option>
+                  <option value="Disaster Relief">Disaster & Relief</option>
+                  <option value="Social Work">Social & Community</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Thumbnail URL */}
+            <div>
+              <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                <FiImage className="text-primary w-3.5 h-3.5" />
+                Thumbnail Image URL *
+              </label>
+              <input
+                type="url"
+                name="url"
+                defaultValue={posts.url || ""}
+                required
+                className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+              />
+            </div>
+
+            {/* Location & Volunteers Needed */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                  <FiMapPin className="text-primary w-3.5 h-3.5" />
+                  Location *
+                </label>
+                <input
+                  type="text"
+                  name="location"
+                  defaultValue={posts.location || ""}
+                  required
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                  <FiUsers className="text-primary w-3.5 h-3.5" />
+                  Volunteers Needed *
+                </label>
+                <input
+                  type="number"
+                  name="needVolunteer"
+                  min="0"
+                  defaultValue={posts.needVolunteer !== undefined ? posts.needVolunteer : 0}
+                  required
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
+            </div>
+
+            {/* Deadline */}
+            <div>
+              <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 block mb-1.5">
+                Application Deadline *
+              </label>
+              <DatePicker
+                selected={startDate}
+                onChange={(date) => setStartDate(date)}
+                className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+              />
+            </div>
+
+            {/* Description */}
+            <div>
+              <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 block mb-1.5">
+                Description & Responsibilities *
+              </label>
+              <textarea
+                name="description"
+                rows={4}
+                defaultValue={posts.description || ""}
+                required
+                className="textarea textarea-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+              />
+            </div>
+
+            {/* Organizer Info (Readonly) */}
+            <div className="p-4 rounded-2xl bg-base-200/60 border border-base-200">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary block mb-2">
+                Organizer Credentials
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-base-content/80">
+                <p>
+                  <span className="font-semibold text-base-content">Name:</span> {user?.displayName || "N/A"}
+                </p>
+                <p>
+                  <span className="font-semibold text-base-content">Email:</span> {user?.email || "N/A"}
+                </p>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn btn-primary w-full rounded-xl py-3 text-base flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
+              >
+                {isSubmitting ? (
+                  <span className="loading loading-spinner loading-sm" />
+                ) : (
+                  <>
+                    <FiEdit2 className="w-5 h-5" />
+                    <span>Save Changes</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default UpdatePost;

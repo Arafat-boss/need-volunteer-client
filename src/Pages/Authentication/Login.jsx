@@ -1,256 +1,164 @@
-// import { Link, useLocation, useNavigate } from "react-router-dom";
-// import { useContext } from "react";
-// import { AuthContext } from "../../Provider/AuthProvider";
-// import toast from "react-hot-toast";
-// import axios from "axios";
-
-// const Login = () => {
-//   const navigate = useNavigate();
-//   const location = useLocation()
-//   const { loginUser, googleProvider } = useContext(AuthContext);
-
-//   const handelLogin = (e) => {
-//     e.preventDefault();
-//     const from = e.target;
-//     const email = from.email.value;
-//     const password = from.password.value;
-//     const user = { email, password };
-//     console.log(user);
-
-//     const passwordRegex = /^(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{6,}$/;
-//     if (!passwordRegex.test(password)) {
-//       toast.error("Password must be at least 6 characters, include one Uppercase letter, Lowercase letter and one number.")
-//       return;
-//     }
-//     if (password.length < 6) {
-//       toast.error("Password should be 6 characters or longer");
-//       return;
-//     }
-
-//     //firebase Auth
-//     loginUser(email, password)
-//       .then((res) => {
-//         console.log(res.user.email);
-//         const user = {email: res.email}
-//         axios.post( `${import.meta.env.VITE_API_URL}/jwt`, user, {withCredentials: true})
-//         .then(res =>{
-//           navigate(location?.state ? location.state : "/");
-//           console.log(res.data);
-//         })
-//       })
-//       .catch((error) => {
-//         console.log(error.message);
-//       });
-//   };
-//   //google auth
-//   const handelGoogle = () =>{
-//     googleProvider()
-//       .then((res) => {
-//         navigate(location?.state ? location.state : "/");
-//         // console.log(res.user);
-//       })
-//       .catch((err) => console.log(err.message));
-//   }
-
-//   return (
-//     <div>
-//       <form onSubmit={handelLogin} className="mt-10 rounded-lg border-none max-w-xl mx-auto border-2 p-24 bg-gradient-to-r from-teal-200 to-purple-300 text-white shadow-xl">
-//       <h1 className="text-3xl font-bold text-center text-purple-500 mx-auto">
-//         Login now!
-//       </h1>
-//         <div className="relative z-0 w-full mb-5 group">
-//           <input
-//             type="email"
-//             name="email"
-//             id="floating_email"
-//             className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-black appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-//             placeholder=" "
-//             required
-//           />
-//           <label
-//             for="floating_email"
-//             className="peer-focus:font-medium absolute text-sm text-black dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-//           >
-//             Email address
-//           </label>
-//         </div>
-//         <div className="relative z-0 w-full mb-5 group">
-//           <input
-//             type="password"
-//             name="password"
-//             id="floating_password"
-//             className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-black appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-//             placeholder=" "
-//             required
-//           />
-//           <label
-//             for="floating_password"
-//             className="peer-focus:font-medium absolute text-sm text-black dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-//           >
-//             Password
-//           </label>
-//         </div>
-
-//         <div className="lg:flex mb:flex">
-//           <button
-//             type="submit"
-//             className="text-white bg-gradient-to-r from-cyan-500 to-blue-500 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800
-//             mr-4 mt-2
-//             "
-//           >
-//             Log in
-//           </button>
-//           <button
-//             onClick={handelGoogle}
-//             type="submit"
-//             className="mt-2 text-white bg-gradient-to-r from-purple-500 to-pink-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-//           >
-//             Google
-//           </button>
-//         </div>
-//         <p className="text-sm mt-4 text-black">
-//           You have no account no problem!{" "}
-//           <Link to="/register">
-//             <span className="text-blue-600 underline font-bold">
-//               Register Now
-//             </span>
-//           </Link>
-//         </p>
-//       </form>
-//     </div>
-//   );
-// };
-
-// export default Login;
-
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { AuthContext } from "../../Provider/AuthProvider";
 import toast from "react-hot-toast";
-import axios from "axios";
 import { FaGoogle } from "react-icons/fa6";
+import { FiMail, FiLock, FiArrowRight } from "react-icons/fi";
+import { Helmet } from "react-helmet";
 import Img from "../../assets/Img.jpg";
-import bgImg from "../../assets/authentication.png";
 
 const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { loginUser, googleProvider } = useContext(AuthContext);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handelLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    const from = e.target;
-    const email = from.email.value;
-    const password = from.password.value;
+    setIsSubmitting(true);
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
 
     const passwordRegex = /^(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{6,}$/;
     if (!passwordRegex.test(password)) {
       toast.error(
-        "Password must be at least 6 characters, include one Uppercase letter, Lowercase letter and one number."
+        "Password must be at least 6 characters, include one uppercase letter and one number."
       );
+      setIsSubmitting(false);
       return;
     }
 
-    loginUser(email, password)
-      .then((res) => {
-        const user = { email: res.user.email };
-        axios
-          .post(`${import.meta.env.VITE_API_URL}/jwt`, user, {
-            withCredentials: true,
-          })
-          .then((res) => {
-            navigate(location?.state ? location.state : "/");
-          });
-      })
-      .catch((error) => {
-        toast.error("Login failed. Please check your credentials.");
-        console.error(error.message);
-      });
+    try {
+      await loginUser(email, password);
+      toast.success("Welcome back! Login successful.");
+      navigate(location?.state ? location.state : "/");
+    } catch (error) {
+      toast.error("Login failed. Please check your email and password.");
+      console.error(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handelGoogle = () => {
-    googleProvider()
-      .then((res) => {
-        navigate(location?.state ? location.state : "/");
-      })
-      .catch((err) => {
-        toast.error("Google Sign-In failed.");
-        console.error(err.message);
-      });
+  const handleGoogle = async () => {
+    try {
+      await googleProvider();
+      toast.success("Google sign-in successful!");
+      navigate(location?.state ? location.state : "/");
+    } catch (err) {
+      toast.error("Google Sign-In failed.");
+      console.error(err.message);
+    }
   };
 
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{
-        backgroundImage: `url(${bgImg})`,
-      }}
-    >
-      <div
-        className="grid grid-cols-1 lg:grid-cols-2 bg-white shadow-lg rounded-lg overflow-hidden w-4/5"
-        style={{
-          backgroundImage: `url(${bgImg})`,
-        }}
-      >
-        {/* Left Section */}
-        <div className="p-8 lg:p-12">
-          <h2 className="text-3xl font-bold text-gray-800">
-            Get started today!
-          </h2>
-          <p className="mt-4 text-gray-600">
-            Enjoy the benefits! Join our highly engaged network -- 13 million
-            volunteers and 130,000 nonprofits -- and take advantage of the
-            world's most powerful volunteer recruiting services, engagement
-            tools, and best-in-class educational resources.
-          </p>
-          <form onSubmit={handelLogin} className="mt-8 space-y-6">
-            <div className="relative">
-              <input
-                type="email"
-                name="email"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                placeholder="Enter email"
-                required
-              />
-            </div>
-            <div className="relative">
-              <input
-                type="password"
-                name="password"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                placeholder="Enter password"
-                required
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full py-2 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 transition"
-            >
-              Sign in
-            </button>
-          </form>
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-base-200/50">
+      <Helmet>
+        <title>Login | VolunteerVerse</title>
+      </Helmet>
 
-          <button
-            onClick={handelGoogle}
-            className="w-full mt-4 py-2 bg-orange-400 text-white font-semibold rounded-lg hover:bg-red-600 transition flex items-center justify-center space-x-2"
-          >
-            <span className="text-lg">
-              <FaGoogle></FaGoogle>
+      <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-2 bg-base-100 rounded-3xl overflow-hidden shadow-2xl border border-base-200">
+        {/* Left Form Section */}
+        <div className="p-8 sm:p-12 flex flex-col justify-between">
+          <div>
+            <span className="text-xs uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
+              Welcome Back
             </span>
-            <span>Sign in with Google</span>
-          </button>
+            <h2 className="text-3xl font-display font-extrabold text-base-content mt-3">
+              Sign In to Your Account
+            </h2>
+            <p className="mt-2 text-sm text-base-content/70">
+              Join thousands of volunteers coordinating social impact across the country.
+            </p>
 
-          <p className="mt-4 text-sm text-gray-600">
-            No account?{" "}
-            <Link to="/register" className="text-blue-500 underline">
-              Sign up
+            <form onSubmit={handleLogin} className="mt-8 space-y-4">
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                  <FiMail className="text-primary w-3.5 h-3.5" />
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="name@example.com"
+                  required
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
+                  <FiLock className="text-primary w-3.5 h-3.5" />
+                  Password
+                </label>
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="••••••••"
+                  required
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn btn-primary w-full rounded-xl mt-2 text-sm font-semibold flex items-center justify-center gap-2 shadow-md shadow-primary/20"
+              >
+                {isSubmitting ? (
+                  <span className="loading loading-spinner loading-sm" />
+                ) : (
+                  <>
+                    <span>Sign In</span>
+                    <FiArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </form>
+
+            <div className="divider my-6 text-xs text-base-content/50 uppercase tracking-wider">
+              Or continue with
+            </div>
+
+            <button
+              onClick={handleGoogle}
+              type="button"
+              className="btn btn-outline w-full rounded-xl flex items-center justify-center gap-2 text-sm font-medium border-base-300 hover:bg-base-200 hover:text-base-content"
+            >
+              <FaGoogle className="text-red-500 w-4 h-4" />
+              <span>Continue with Google</span>
+            </button>
+          </div>
+
+          <p className="mt-8 text-center text-xs text-base-content/70">
+            Don't have an account yet?{" "}
+            <Link to="/register" className="text-primary font-semibold hover:underline">
+              Create an account
             </Link>
           </p>
         </div>
 
-        {/* Right Section */}
-        <div className="hidden lg:block">
-          <img src={Img} alt="Welcome" className="object-cover w-full h-full" />
+        {/* Right Feature Panel */}
+        <div className="hidden lg:relative lg:flex flex-col justify-end p-12 text-white overflow-hidden">
+          <img
+            src={Img}
+            alt="Community Volunteers"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+          <div className="relative z-10 space-y-3">
+            <span className="text-xs uppercase font-bold tracking-widest text-primary">
+              Community Network
+            </span>
+            <h3 className="text-2xl font-display font-bold leading-snug">
+              "Volunteering is the ultimate exercise in democracy."
+            </h3>
+            <p className="text-xs text-gray-300">
+              Join over 19 million volunteers taking action for health, education, and environmental resilience.
+            </p>
+          </div>
         </div>
       </div>
     </div>

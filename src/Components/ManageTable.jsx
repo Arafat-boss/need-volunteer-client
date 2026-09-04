@@ -1,22 +1,20 @@
 import { format } from "date-fns";
 import React from "react";
-import { FaDeleteLeft } from "react-icons/fa6";
-import { FcDeleteDatabase } from "react-icons/fc";
-import { FiEdit } from "react-icons/fi";
+import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import Swal from "sweetalert2";
 
 const ManageTable = ({ post, fetchPosts }) => {
-  const handelDelete = (id) => {
-    console.log(id);
+  const handleDelete = (id) => {
     Swal.fire({
-      title: "Are you sure?",
-      text: "You won't be able to revert this!",
+      title: "Delete Volunteer Post?",
+      text: "This action cannot be undone. Are you sure you want to remove this post?",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, delete it!",
+      confirmButtonColor: "#ef4444",
+      cancelButtonColor: "#64748b",
+      confirmButtonText: "Yes, delete it",
+      cancelButtonText: "Cancel",
     }).then((result) => {
       if (result.isConfirmed) {
         fetch(`${import.meta.env.VITE_API_URL}/manage/${id}`, {
@@ -24,63 +22,69 @@ const ManageTable = ({ post, fetchPosts }) => {
         })
           .then((res) => res.json())
           .then((data) => {
-            console.log(data);
             if (data.deletedCount > 0) {
               Swal.fire({
                 title: "Deleted!",
-                text: "Your file has been deleted.",
+                text: "Your volunteer post has been removed.",
                 icon: "success",
+                timer: 1500,
+                showConfirmButton: false,
               });
-              
               fetchPosts();
             }
+          })
+          .catch((err) => {
+            console.error("Delete failed:", err);
+            Swal.fire("Error", "Could not delete this post.", "error");
           });
       }
     });
   };
 
   return (
-    <tr>
-      <td className="px-4 py-4 text-sm text-gray-500  whitespace-nowrap">
+    <tr className="hover:bg-base-200/50 transition-colors">
+      <td className="font-semibold text-base-content max-w-[220px] truncate">
         {post.title}
       </td>
 
-      <td className="px-4 py-4 text-sm text-gray-500  whitespace-nowrap">
+      <td className="text-base-content/70 text-xs">
         {post.organizerEmail}
       </td>
 
-      <td className="px-4 py-4 text-sm text-gray-500  whitespace-nowrap">
-        {format(new Date(post.deadline), "P")}
+      <td className="text-base-content/70 text-xs whitespace-nowrap">
+        {post.deadline ? format(new Date(post.deadline), "PP") : "Ongoing"}
       </td>
-      <td className="px-4 py-4 text-sm whitespace-nowrap">
-        <div className="flex items-center gap-x-2">
-          <p>{post.needVolunteer}</p>
-        </div>
+
+      <td>
+        <span className="badge badge-sm badge-outline font-semibold">
+          {post.needVolunteer} spots
+        </span>
       </td>
-      <td className="px-4 py-4 text-sm font-medium text-gray-700 whitespace-nowrap">
-        <div
-          className={`inline-flex items-center px-3 py-1 rounded-full gap-x-2 bg-yellow-100/60 text-yellow-500`}
-        >
-          <span className={``}>{post.category}</span>
-          <h2 className="text-sm font-normal ">{}</h2>
-        </div>
+
+      <td>
+        <span className="badge badge-primary badge-sm font-medium">
+          {post.category || "General"}
+        </span>
       </td>
-      <td className="px-4 py-4 text-sm whitespace-nowrap">
-        {/* delete button */}
+
+      <td>
         <button
-          onClick={() => handelDelete(post._id)}
-          title="Mark Complete"
-          className=""
+          onClick={() => handleDelete(post._id)}
+          title="Delete Post"
+          className="p-2 rounded-lg text-error hover:bg-error/10 transition-colors"
         >
-          <FcDeleteDatabase size={30} />
+          <FiTrash2 size={18} />
         </button>
       </td>
-      <td className="px-4 py-4 text-sm whitespace-nowrap">
-        {/* update button */}
+
+      <td>
         <Link to={`/update/${post._id}`}>
-            <button title="Mark Complete" className="">
-              <FiEdit className="text-cyan-400" size={25} />
-            </button>
+          <button
+            title="Edit Post"
+            className="p-2 rounded-lg text-primary hover:bg-primary/10 transition-colors"
+          >
+            <FiEdit2 size={18} />
+          </button>
         </Link>
       </td>
     </tr>

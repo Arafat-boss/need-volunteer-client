@@ -1,58 +1,57 @@
-import { Link } from 'react-router-dom'
+import React from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FiArrowLeft, FiHome } from "react-icons/fi";
+import { Helmet } from "react-helmet";
 
 const ErrorPage = () => {
+  const navigate = useNavigate();
+
   return (
-    <section className='bg-white '>
-      <div className='container min-h-screen px-6 py-12 mx-auto lg:flex lg:items-center lg:gap-12'>
-        <div className='wf-ull lg:w-1/2'>
-          <p className='text-sm font-medium text-gray-500'>404 error</p>
-          <h1 className='mt-3 text-2xl font-semibold text-gray-800 dark:text-white md:text-3xl'>
-            Page not found
+    <section className="bg-base-100 text-base-content min-h-screen flex items-center justify-center p-6">
+      <Helmet>
+        <title>404 - Page Not Found | VolunteerVerse</title>
+      </Helmet>
+
+      <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+        <div className="space-y-6 text-center lg:text-left">
+          <span className="text-xs uppercase font-bold tracking-widest text-error bg-error/10 px-3.5 py-1.5 rounded-full">
+            Error 404
+          </span>
+          <h1 className="text-4xl sm:text-5xl font-display font-extrabold text-base-content leading-tight">
+            Lost Your Way in the Community?
           </h1>
-          <p className='mt-4 text-gray-500 dark:text-gray-400'>
-            Sorry, the page you are looking for doesnt exist.Here are some
-            helpful links:
+          <p className="text-base text-base-content/70 max-w-md mx-auto lg:mx-0">
+            The page you're searching for seems to have moved, been deleted, or never existed in the first place.
           </p>
 
-          <div className='flex items-center mt-6 gap-x-3'>
-            <button className='flex items-center justify-center w-1/2 px-5 py-2 text-sm text-gray-700 transition-colors duration-200 bg-white border rounded-lg gap-x-2 sm:w-auto hover:bg-gray-100 '>
-              <svg
-                xmlns='http://www.w3.org/2000/svg'
-                fill='none'
-                viewBox='0 0 24 24'
-                strokeWidth='1.5'
-                stroke='currentColor'
-                className='w-5 h-5 rtl:rotate-180'
-              >
-                <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  d='M6.75 15.75L3 12m0 0l3.75-3.75M3 12h18'
-                />
-              </svg>
-
-              <span>Go back</span>
-            </button>
-
-            <Link
-              to='/'
-              className='w-1/2 px-5 py-2 text-sm tracking-wide text-white transition-colors duration-200 bg-gray-500 rounded-lg shrink-0 sm:w-auto hover:bg-gray-600'
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <button
+              onClick={() => navigate(-1)}
+              className="btn btn-outline rounded-xl flex items-center gap-2 text-sm font-semibold"
             >
-              Take me home
+              <FiArrowLeft className="w-4 h-4" />
+              <span>Go Back</span>
+            </button>
+            <Link
+              to="/"
+              className="btn btn-primary rounded-xl flex items-center gap-2 text-sm font-semibold shadow-md shadow-primary/20"
+            >
+              <FiHome className="w-4 h-4" />
+              <span>Return to Homepage</span>
             </Link>
           </div>
         </div>
 
-        <div className='relative w-full mt-8 lg:w-1/2 lg:mt-0'>
+        <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-base-200 bg-base-200 aspect-[4/3]">
           <img
-            className=' w-full lg:h-[32rem] h-80 md:h-96 rounded-lg object-cover '
-            src='https://images.unsplash.com/photo-1613310023042-ad79320c00ff?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80'
-            alt=''
+            src="https://images.unsplash.com/photo-1579208575657-c595a05383b7?w=800&auto=format&fit=crop&q=80"
+            alt="Page not found"
+            className="w-full h-full object-cover"
           />
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default ErrorPage
+export default ErrorPage;
