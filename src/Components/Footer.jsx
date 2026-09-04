@@ -6,10 +6,10 @@ import { FiGithub, FiTwitter, FiLinkedin, FiFacebook, FiHeart } from "react-icon
 const Footer = () => {
   return (
     <footer className="bg-base-200 text-base-content border-t border-base-300 transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
           {/* Brand Col */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="sm:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center shadow-md shadow-orange-500/20">
                 <img className="w-6 h-6 object-contain" src={logo} alt="Volunteer Logo" />
@@ -94,7 +94,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-base-300 flex flex-col sm:flex-row items-center justify-between text-xs text-base-content/60 gap-4">
+        <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-base-300 flex flex-col sm:flex-row items-center justify-between text-xs text-base-content/60 gap-4 text-center sm:text-left">
           <p>© {new Date().getFullYear()} VolunteerVerse. All rights reserved.</p>
           <p className="flex items-center gap-1">
             Built with <FiHeart className="text-error w-3.5 h-3.5" /> for community impact

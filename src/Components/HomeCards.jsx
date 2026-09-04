@@ -28,17 +28,17 @@ const HomeCards = () => {
   };
 
   return (
-    <section className="py-20 bg-base-200/50 transition-colors duration-200">
+    <section className="py-12 sm:py-20 bg-base-200/50 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+          <span className="text-xs uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full inline-block">
             Immediate Impact
           </span>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-base-content mt-3">
+          <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-base-content mt-3">
             Urgent Needs A <span className="text-primary">Volunteer</span>
           </h2>
-          <p className="mt-3 text-base text-base-content/70">
+          <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-base-content/70">
             These essential initiatives are seeking immediate help. Join hands and make a difference before the deadline closes.
           </p>
         </div>
@@ -63,10 +63,10 @@ const HomeCards = () => {
         )}
 
         {/* Footer CTA */}
-        <div className="text-center mt-12">
+        <div className="text-center mt-8 sm:mt-12">
           <Link
             to="/all-post"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-sm bg-base-100 hover:bg-primary text-base-content hover:text-primary-content border border-base-300 hover:border-primary shadow-sm hover:shadow-lg transition-all duration-200"
+            className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-xl font-semibold text-sm bg-base-100 hover:bg-primary text-base-content hover:text-primary-content border border-base-300 hover:border-primary shadow-sm hover:shadow-lg transition-all duration-200"
           >
             <span>Explore All Volunteer Posts</span>
             <FiArrowRight className="w-4 h-4" />

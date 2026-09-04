@@ -7,6 +7,7 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { Helmet } from "react-helmet";
 import { FiEdit2, FiArrowLeft, FiImage, FiType, FiMapPin, FiUsers, FiTag } from "react-icons/fi";
+import ImageUploadInput from "../Components/ImageUploadInput";
 
 const UpdatePost = () => {
   const { user } = useContext(AuthContext);
@@ -17,6 +18,8 @@ const UpdatePost = () => {
   const [posts, setPosts] = useState({});
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [thumbnailUrl, setThumbnailUrl] = useState("");
+  const [isUploadingThumbnail, setIsUploadingThumbnail] = useState(false);
 
   useEffect(() => {
     fetchPostUpdate();
@@ -29,6 +32,9 @@ const UpdatePost = () => {
         `${import.meta.env.VITE_API_URL}/single-post/${id}`
       );
       setPosts(data || {});
+      if (data?.url) {
+        setThumbnailUrl(data.url);
+      }
       if (data?.deadline) {
         setStartDate(new Date(data.deadline));
       }
@@ -42,10 +48,21 @@ const UpdatePost = () => {
 
   const handleUpdate = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
+
+    if (isUploadingThumbnail) {
+      toast.error("Please wait until thumbnail finishes uploading to ImgBB.");
+      return;
+    }
 
     const from = e.target;
-    const url = from.url.value;
+    const url = thumbnailUrl || from.url?.value || posts.url;
+
+    if (!url) {
+      toast.error("Please provide a thumbnail image or URL.");
+      return;
+    }
+
+    setIsSubmitting(true);
     const title = from.title.value;
     const location = from.location.value;
     const category = from.category.value;
@@ -95,7 +112,7 @@ const UpdatePost = () => {
   }
 
   return (
-    <div className="py-10 bg-base-200/50 min-h-screen">
+    <div className="py-6 sm:py-10 bg-base-200/50 min-h-screen">
       <Helmet>
         <title>Update Post | {posts.title || "VolunteerVerse"}</title>
       </Helmet>
@@ -103,21 +120,21 @@ const UpdatePost = () => {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <Link
           to="/manage-profile"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-base-content/70 hover:text-primary mb-6 transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-base-content/70 hover:text-primary mb-4 sm:mb-6 transition-colors"
         >
           <FiArrowLeft className="w-4 h-4" />
           <span>Back to Dashboard</span>
         </Link>
 
-        <div className="bg-base-100 rounded-3xl p-6 sm:p-10 shadow-xl border border-base-200">
-          <div className="text-center mb-8">
+        <div className="bg-base-100 rounded-2xl sm:rounded-3xl p-4 sm:p-8 sm:p-10 shadow-xl border border-base-200">
+          <div className="text-center mb-6 sm:mb-8">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-3">
               <FiEdit2 className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-base-content">
+            <h1 className="text-xl sm:text-3xl font-display font-extrabold text-base-content">
               Update Volunteer Post
             </h1>
-            <p className="text-sm text-base-content/60 mt-1">
+            <p className="text-xs sm:text-sm text-base-content/60 mt-1">
               Modify details, volunteer quotas, or deadlines for this initiative.
             </p>
           </div>
@@ -160,20 +177,18 @@ const UpdatePost = () => {
               </div>
             </div>
 
-            {/* Thumbnail URL */}
-            <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
-                <FiImage className="text-primary w-3.5 h-3.5" />
-                Thumbnail Image URL *
-              </label>
-              <input
-                type="url"
-                name="url"
-                defaultValue={posts.url || ""}
-                required
-                className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
-              />
-            </div>
+            {/* Thumbnail Image via Direct ImgBB Upload / URL */}
+            <ImageUploadInput
+              label="Thumbnail Image *"
+              name="url"
+              value={thumbnailUrl}
+              onChange={setThumbnailUrl}
+              onUploadingChange={setIsUploadingThumbnail}
+              dropzoneText="Click to upload or drag & drop new thumbnail"
+              subtext="PNG, JPG, WEBP up to 10MB (Uploaded to ImgBB)"
+              placeholder="https://images.unsplash.com/..."
+              required
+            />
 
             {/* Location & Volunteers Needed */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -212,11 +227,13 @@ const UpdatePost = () => {
               <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 block mb-1.5">
                 Application Deadline *
               </label>
-              <DatePicker
-                selected={startDate}
-                onChange={(date) => setStartDate(date)}
-                className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
-              />
+              <div className="w-full [&>.react-datepicker-wrapper]:w-full">
+                <DatePicker
+                  selected={startDate}
+                  onChange={(date) => setStartDate(date)}
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
             </div>
 
             {/* Description */}

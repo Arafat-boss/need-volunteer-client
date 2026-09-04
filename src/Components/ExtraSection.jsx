@@ -17,21 +17,21 @@ const ExtraSection = () => {
   };
 
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div
-        className="relative rounded-3xl overflow-hidden shadow-2xl bg-cover bg-center"
+        className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl bg-cover bg-center"
         style={{ backgroundImage: `url(${bg})` }}
       >
         {/* Dark / Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/85 to-slate-900/75 backdrop-blur-[2px]" />
 
-        <div className="relative z-10 py-16 px-6 sm:px-12 lg:px-16 max-w-2xl text-center sm:text-left space-y-6">
+        <div className="relative z-10 py-10 sm:py-16 px-5 sm:px-12 lg:px-16 max-w-2xl text-center sm:text-left space-y-5 sm:space-y-6">
           <span className="inline-flex items-center gap-2 text-xs uppercase font-bold tracking-widest text-primary bg-primary/20 px-3 py-1 rounded-full text-white">
             <FiMail className="w-3.5 h-3.5" />
             Stay Connected
           </span>
 
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-white leading-tight">
             Never Miss An Urgent Call For <span className="text-primary">Volunteers</span>
           </h2>
 

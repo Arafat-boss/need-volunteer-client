@@ -77,28 +77,28 @@ const AllPostPage = () => {
   const categories = ["all", "Healthcare", "Education", "Environment", "Animal Welfare", "Disaster Relief", "Social Work"];
 
   return (
-    <div className="py-10 bg-base-200/50 min-h-screen">
+    <div className="py-8 sm:py-12 bg-base-200/50 min-h-screen">
       <Helmet>
         <title>All Volunteer Opportunities | VolunteerVerse</title>
       </Helmet>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="text-xs uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
+          <span className="text-xs uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full inline-block">
             Explore Opportunities
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-base-content mt-3">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-display font-extrabold text-base-content mt-3">
             Find Your Passion & <span className="text-primary">Volunteer</span>
           </h1>
-          <p className="mt-3 text-base text-base-content/70">
+          <p className="mt-2 sm:mt-3 text-sm sm:text-base text-base-content/70">
             Browse through active initiatives looking for volunteers. Search by job title, cause, or keywords.
           </p>
         </div>
 
         {/* Search & Filter Controls Bar */}
-        <div className="bg-base-100 rounded-2xl p-4 sm:p-6 shadow-md border border-base-200 mb-8 space-y-4">
-          <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div className="bg-base-100 rounded-2xl p-4 sm:p-6 shadow-md border border-base-200 mb-6 sm:mb-8 space-y-4">
+          <div className="flex flex-col md:flex-row gap-3 sm:gap-4 items-stretch md:items-center justify-between">
             {/* Search Input */}
             <div className="relative w-full md:max-w-md">
               <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-base-content/40 w-5 h-5" />
@@ -229,13 +229,13 @@ const AllPostPage = () => {
                 </div>
 
                 {/* Card Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
+                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h2 className="font-display font-bold text-lg text-base-content group-hover:text-primary transition-colors line-clamp-2">
+                    <h2 className="font-display font-bold text-base sm:text-lg text-base-content group-hover:text-primary transition-colors line-clamp-2">
                       {post.title}
                     </h2>
 
-                    <div className="mt-4 pt-4 border-t border-base-200/80 space-y-2 text-xs text-base-content/70">
+                    <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-base-200/80 space-y-2 text-xs text-base-content/70">
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-1.5 font-medium">
                           <FiUsers className="w-4 h-4 text-primary" />
@@ -263,7 +263,7 @@ const AllPostPage = () => {
                   </div>
 
                   {/* CTA Button */}
-                  <div className="mt-6 pt-2">
+                  <div className="mt-4 sm:mt-6 pt-2">
                     <Link
                       to={`/details/${post._id}`}
                       className="btn btn-primary w-full rounded-xl flex items-center justify-center gap-2 shadow-sm shadow-primary/20 group-hover:shadow-md"

@@ -58,14 +58,14 @@ const Login = () => {
         <title>Login | VolunteerVerse</title>
       </Helmet>
 
-      <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-2 bg-base-100 rounded-3xl overflow-hidden shadow-2xl border border-base-200">
+      <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-2 bg-base-100 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-base-200">
         {/* Left Form Section */}
-        <div className="p-8 sm:p-12 flex flex-col justify-between">
+        <div className="p-5 sm:p-8 lg:p-12 flex flex-col justify-between">
           <div>
-            <span className="text-xs uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
+            <span className="text-xs uppercase font-bold tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full inline-block">
               Welcome Back
             </span>
-            <h2 className="text-3xl font-display font-extrabold text-base-content mt-3">
+            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-base-content mt-3">
               Sign In to Your Account
             </h2>
             <p className="mt-2 text-sm text-base-content/70">

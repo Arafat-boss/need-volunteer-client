@@ -24,13 +24,13 @@ const HCard = ({ post }) => {
       </div>
 
       {/* Body */}
-      <div className="p-6 flex-1 flex flex-col justify-between">
+      <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="font-display font-bold text-lg text-base-content group-hover:text-primary transition-colors line-clamp-2">
+          <h3 className="font-display font-bold text-base sm:text-lg text-base-content group-hover:text-primary transition-colors line-clamp-2">
             {title}
           </h3>
 
-          <div className="mt-4 pt-4 border-t border-base-200/80 space-y-2 text-xs text-base-content/70">
+          <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-base-200/80 space-y-2 text-xs text-base-content/70">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-medium">
                 <FiUsers className="w-4 h-4 text-primary" />
@@ -58,7 +58,7 @@ const HCard = ({ post }) => {
         </div>
 
         {/* CTA */}
-        <div className="mt-6 pt-2">
+        <div className="mt-4 sm:mt-6 pt-2">
           <Link
             to={`/details/${_id}`}
             className="btn btn-primary w-full rounded-xl flex items-center justify-center gap-2 shadow-sm shadow-primary/20 group-hover:shadow-md"

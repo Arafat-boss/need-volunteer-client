@@ -25,7 +25,7 @@ const Slider = () => {
           </div>
 
           {/* Hero Heading */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
             Connect. Volunteer. <br />
             <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-400 bg-clip-text text-transparent">
               Make a Real Difference.
@@ -33,21 +33,21 @@ const Slider = () => {
           </h1>
 
           {/* Subtitle */}
-          <p className="mt-4 text-sm sm:text-lg text-gray-200 font-normal max-w-2xl mx-auto drop-shadow">
+          <p className="mt-3 sm:mt-4 text-xs sm:text-base md:text-lg text-gray-200 font-normal max-w-2xl mx-auto drop-shadow px-2">
             Discover thousands of inspiring non-profit initiatives looking for passionate volunteers just like you.
           </p>
 
           {/* Action CTAs */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-xs sm:max-w-md mx-auto">
             <Link
               to="/all-post"
-              className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-primary to-amber-500 hover:from-primary/90 hover:to-amber-600 text-white font-semibold text-sm sm:text-base shadow-xl shadow-primary/30 transition-all duration-200 hover:scale-[1.02] active:scale-95"
+              className="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-gradient-to-r from-primary to-amber-500 hover:from-primary/90 hover:to-amber-600 text-white font-semibold text-sm sm:text-base shadow-xl shadow-primary/30 transition-all duration-200 hover:scale-[1.02] active:scale-95 text-center"
             >
               Explore Opportunities
             </Link>
             <Link
               to="/add-volunteer"
-              className="px-7 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm sm:text-base backdrop-blur-md border border-white/20 shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-95"
+              className="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm sm:text-base backdrop-blur-md border border-white/20 shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-95 text-center"
             >
               Post Volunteer Need
             </Link>
@@ -67,7 +67,7 @@ const Slider = () => {
         pagination={{ clickable: true, dynamicBullets: true }}
         autoplay={{ delay: 5000, disableOnInteraction: false }}
         loop
-        className="h-[520px] sm:h-[600px] lg:h-[660px] w-full"
+        className="h-[460px] sm:h-[560px] lg:h-[660px] w-full"
       >
         {[slider1, slider2, slider3, slider4].map((slideImg, index) => (
           <SwiperSlide key={index} className="relative">

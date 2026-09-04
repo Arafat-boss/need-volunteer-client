@@ -7,19 +7,33 @@ import toast from "react-hot-toast";
 import { useNavigate, Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { FiPlusCircle, FiArrowLeft, FiImage, FiType, FiMapPin, FiUsers, FiTag } from "react-icons/fi";
+import ImageUploadInput from "../Components/ImageUploadInput";
 
 const AddVolunteer = () => {
   const { user } = useContext(AuthContext);
   const [startDate, setStartDate] = useState(new Date());
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [thumbnailUrl, setThumbnailUrl] = useState("");
+  const [isUploadingThumbnail, setIsUploadingThumbnail] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
+
+    if (isUploadingThumbnail) {
+      toast.error("Please wait until thumbnail finishes uploading to ImgBB.");
+      return;
+    }
 
     const from = e.target;
-    const url = from.url.value;
+    const url = thumbnailUrl || from.url?.value;
+
+    if (!url) {
+      toast.error("Please upload a thumbnail image or provide an image URL.");
+      return;
+    }
+
+    setIsSubmitting(true);
     const title = from.title.value;
     const location = from.location.value;
     const category = from.category.value;
@@ -64,7 +78,7 @@ const AddVolunteer = () => {
   };
 
   return (
-    <div className="py-10 bg-base-200/50 min-h-screen">
+    <div className="py-6 sm:py-10 bg-base-200/50 min-h-screen">
       <Helmet>
         <title>Add Volunteer Need Post | VolunteerVerse</title>
       </Helmet>
@@ -72,21 +86,21 @@ const AddVolunteer = () => {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <Link
           to="/manage-profile"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-base-content/70 hover:text-primary mb-6 transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-base-content/70 hover:text-primary mb-4 sm:mb-6 transition-colors"
         >
           <FiArrowLeft className="w-4 h-4" />
           <span>Back to Dashboard</span>
         </Link>
 
-        <div className="bg-base-100 rounded-3xl p-6 sm:p-10 shadow-xl border border-base-200">
-          <div className="text-center mb-8">
+        <div className="bg-base-100 rounded-2xl sm:rounded-3xl p-4 sm:p-8 sm:p-10 shadow-xl border border-base-200">
+          <div className="text-center mb-6 sm:mb-8">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-3">
               <FiPlusCircle className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-base-content">
+            <h1 className="text-xl sm:text-3xl font-display font-extrabold text-base-content">
               Post a Volunteer Need
             </h1>
-            <p className="text-sm text-base-content/60 mt-1">
+            <p className="text-xs sm:text-sm text-base-content/60 mt-1">
               Connect with passionate community volunteers by creating an initiative call.
             </p>
           </div>
@@ -128,20 +142,18 @@ const AddVolunteer = () => {
               </div>
             </div>
 
-            {/* Thumbnail URL */}
-            <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5 mb-1.5">
-                <FiImage className="text-primary w-3.5 h-3.5" />
-                Thumbnail Image URL *
-              </label>
-              <input
-                type="url"
-                name="url"
-                placeholder="https://images.unsplash.com/..."
-                required
-                className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
-              />
-            </div>
+            {/* Thumbnail Image via Direct ImgBB Upload / URL */}
+            <ImageUploadInput
+              label="Thumbnail Image *"
+              name="url"
+              value={thumbnailUrl}
+              onChange={setThumbnailUrl}
+              onUploadingChange={setIsUploadingThumbnail}
+              dropzoneText="Click to upload or drag & drop initiative thumbnail"
+              subtext="PNG, JPG, WEBP up to 10MB (Uploaded to ImgBB)"
+              placeholder="https://images.unsplash.com/..."
+              required
+            />
 
             {/* Location & Volunteers Needed */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -180,12 +192,14 @@ const AddVolunteer = () => {
               <label className="text-xs font-bold uppercase tracking-wider text-base-content/70 block mb-1.5">
                 Application Deadline *
               </label>
-              <DatePicker
-                selected={startDate}
-                onChange={(date) => setStartDate(date)}
-                minDate={new Date()}
-                className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
-              />
+              <div className="w-full [&>.react-datepicker-wrapper]:w-full">
+                <DatePicker
+                  selected={startDate}
+                  onChange={(date) => setStartDate(date)}
+                  minDate={new Date()}
+                  className="input input-bordered w-full rounded-xl bg-base-100 text-base-content text-sm focus:border-primary"
+                />
+              </div>
             </div>
 
             {/* Description */}

@@ -88,7 +88,7 @@ const BeAVolunteer = () => {
   };
 
   return (
-    <div className="py-10 bg-base-200/50 min-h-screen">
+    <div className="py-6 sm:py-10 bg-base-200/50 min-h-screen">
       <Helmet>
         <title>Apply as Volunteer | {posts.title || "VolunteerVerse"}</title>
       </Helmet>
@@ -96,21 +96,21 @@ const BeAVolunteer = () => {
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
         <Link
           to={`/details/${id}`}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-base-content/70 hover:text-primary mb-6 transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-base-content/70 hover:text-primary mb-4 sm:mb-6 transition-colors"
         >
           <FiArrowLeft className="w-4 h-4" />
           <span>Back to Details</span>
         </Link>
 
-        <div className="bg-base-100 rounded-3xl p-6 sm:p-10 shadow-xl border border-base-200">
-          <div className="text-center mb-8">
+        <div className="bg-base-100 rounded-2xl sm:rounded-3xl p-4 sm:p-8 sm:p-10 shadow-xl border border-base-200">
+          <div className="text-center mb-6 sm:mb-8">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-3">
               <FiHeart className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-base-content">
+            <h1 className="text-xl sm:text-3xl font-display font-extrabold text-base-content">
               Confirm Volunteer Request
             </h1>
-            <p className="text-sm text-base-content/60 mt-1">
+            <p className="text-xs sm:text-sm text-base-content/60 mt-1">
               You are applying for: <span className="font-semibold text-primary">{posts.title || "..."}</span>
             </p>
           </div>

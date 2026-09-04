@@ -20,7 +20,7 @@ const ViewDetails = () => {
   } = details || {};
 
   return (
-    <div className="py-10 bg-base-200/50 min-h-screen">
+    <div className="py-6 sm:py-10 bg-base-200/50 min-h-screen">
       <Helmet>
         <title>{title ? `${title} | Details` : "Opportunity Details | VolunteerVerse"}</title>
       </Helmet>
@@ -29,39 +29,39 @@ const ViewDetails = () => {
         {/* Back Link */}
         <Link
           to="/all-post"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-base-content/70 hover:text-primary mb-6 transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-base-content/70 hover:text-primary mb-4 sm:mb-6 transition-colors"
         >
           <FiArrowLeft className="w-4 h-4" />
           <span>Back to All Opportunities</span>
         </Link>
 
         {/* Main Details Card */}
-        <div className="bg-base-100 rounded-3xl overflow-hidden shadow-xl border border-base-200">
+        <div className="bg-base-100 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-base-200">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Column: Image */}
-            <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-full bg-base-300">
+            <div className="lg:col-span-5 relative min-h-[220px] sm:min-h-[320px] lg:min-h-full bg-base-300">
               <img
                 src={url || "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&auto=format&fit=crop&q=80"}
                 alt={title}
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-4 left-4">
-                <span className="badge badge-primary font-semibold text-sm shadow-md">
+              <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+                <span className="badge badge-primary font-semibold text-xs sm:text-sm shadow-md">
                   {category || "Volunteer Opportunity"}
                 </span>
               </div>
               {location && (
-                <div className="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md text-white px-3.5 py-2 rounded-xl text-xs flex items-center gap-2 font-medium">
-                  <FiMapPin className="text-primary w-4 h-4 shrink-0" />
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 bg-black/60 backdrop-blur-md text-white px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs flex items-center gap-2 font-medium">
+                  <FiMapPin className="text-primary w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   <span className="truncate">{location}</span>
                 </div>
               )}
             </div>
 
             {/* Right Column: Information & Actions */}
-            <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
+            <div className="lg:col-span-7 p-4 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5 sm:space-y-6">
+              <div className="space-y-3 sm:space-y-4">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-xs uppercase font-bold tracking-wider text-primary">
                     Active Initiative
@@ -75,11 +75,11 @@ const ViewDetails = () => {
                   )}
                 </div>
 
-                <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-base-content leading-tight">
+                <h1 className="text-xl sm:text-3xl font-display font-extrabold text-base-content leading-tight">
                   {title}
                 </h1>
 
-                <p className="text-base text-base-content/80 leading-relaxed whitespace-pre-line">
+                <p className="text-sm sm:text-base text-base-content/80 leading-relaxed whitespace-pre-line">
                   {description}
                 </p>
 

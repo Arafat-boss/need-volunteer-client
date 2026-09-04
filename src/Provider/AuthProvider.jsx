@@ -35,9 +35,15 @@ const AuthProvider = ({ children }) => {
     return signInWithEmailAndPassword(auth, email, password);
   };
 
-  const userUpdateProfile = (updateData) => {
+  const userUpdateProfile = async (updateData) => {
+    if (!auth.currentUser) return;
+    await updateProfile(auth.currentUser, updateData);
+    setUser((prevUser) => ({
+      ...prevUser,
+      displayName: updateData.displayName || auth.currentUser?.displayName,
+      photoURL: updateData.photoURL || auth.currentUser?.photoURL,
+    }));
     setLoading(false);
-    return updateProfile(auth.currentUser, updateData);
   };
 
   const signOutUser = () => {
